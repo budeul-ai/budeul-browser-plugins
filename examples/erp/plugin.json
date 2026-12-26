@@ -1,0 +1,40 @@
+{
+  "engine_api": 1,
+  "id": "acme-erp",
+  "name": "ACME ERP",
+  "description": "Example order lookup using the current account in a regular workspace.",
+  "version": "1.0.0",
+  "permissions": {
+    "session": "authenticated",
+    "origins": ["https://erp.example.com"],
+    "actions": ["navigate", "read", "fill", "click"]
+  },
+  "tools": [
+    {
+      "name": "search_orders",
+      "description": "Search orders by customer name. Returns the order number, customer and status shown on the results page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "minLength": 1, "maxLength": 80 }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      },
+      "action": "actions/search_orders.json"
+    },
+    {
+      "name": "get_order",
+      "description": "Read a specific order in the current account. Use an order_id from the order search.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "minLength": 1, "maxLength": 32 }
+        },
+        "required": ["order_id"],
+        "additionalProperties": false
+      },
+      "action": "actions/get_order.json"
+    }
+  ]
+}

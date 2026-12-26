@@ -1,0 +1,17 @@
+{
+  "steps": [
+    { "do": "goto", "url": "https://erp.example.com/orders" },
+    { "do": "fill", "role": "textbox", "name": "주문 검색", "value": "${query}" },
+    { "do": "click", "role": "button", "name": "검색" },
+    { "do": "wait", "role": "table", "name": "주문 목록" },
+    {
+      "do": "extract",
+      "role": "table",
+      "name": "주문 목록",
+      "path": "/orders",
+      "query": { "query": "${query}" },
+      "fields": { "order_id": "주문번호", "customer": "고객명", "status": "주문상태" },
+      "limit": 10
+    }
+  ]
+}

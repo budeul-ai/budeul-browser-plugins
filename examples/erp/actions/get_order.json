@@ -1,0 +1,18 @@
+{
+  "steps": [
+    {
+      "do": "goto",
+      "url": "https://erp.example.com/order",
+      "query": { "order_id": "${order_id}" }
+    },
+    {
+      "do": "extract",
+      "role": "table",
+      "name": "주문 상세",
+      "path": "/order",
+      "query": { "order_id": "${order_id}" },
+      "fields": { "order_id": "주문번호", "customer": "고객명", "amount": "금액", "status": "주문상태" },
+      "limit": 1
+    }
+  ]
+}
