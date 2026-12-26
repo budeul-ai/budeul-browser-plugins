@@ -1,6 +1,6 @@
 # Publish a private plugin
 
-Use [examples/erp](examples/erp) as a starting point. The browser does not need your source repository at build time. The machine installing the plugin needs read access. A repository can hold a single `plugin.json` at its root or many independent packages in subdirectories.
+Start with [examples/erp](examples/erp) and [budeul Browser v0.2.0 or later](https://github.com/budeul-ai/budeul-browser/releases/tag/v0.2.0). The browser does not need your source repository at build time. The machine installing the plugin needs read access. A repository can hold a single `plugin.json` at its root or many independent packages in subdirectories.
 
 ## 1. Describe your site
 
@@ -21,7 +21,7 @@ Your [manifest](examples/erp/plugin.json) declares the package ID, version, perm
 | `engine_api` | Use `1`. |
 | `id` | Start with a lowercase ASCII letter. Use lowercase letters, digits and single hyphens, up to 31 bytes. |
 | `version` | Stable `MAJOR.MINOR.PATCH`. Publish changed bytes at a new version. |
-| `permissions.session` | `authenticated` uses an existing regular profile. `public` requires an isolated visitor profile. |
+| `permissions.session` | Use `authenticated` for regular profiles only. A `public` tool works without signing in and can also run in a visitor profile. Both use the existing login in a regular profile. |
 | `permissions.origins` | Exact HTTPS origins, including any non-default port. Omit trailing slashes, credentials and wildcard hosts. |
 | `permissions.actions` | Grant only the required subset of `navigate`, `read`, `fill`, `click`, `select` and `press`. |
 | `tools[].name` | Up to 31 bytes with lowercase letters, digits and single underscores. ID `acme-erp` plus `get_order` exports `acme_erp_get_order`. |
@@ -57,7 +57,7 @@ budeul-browser plugin install git+ssh://git@git.example.com/platform/browser-plu
 budeul-browser plugin inspect acme-erp
 ```
 
-Use a previously verified SSH host key and an SSH agent or an HTTPS credential helper. Never embed access tokens in a URL. The installer reads Git blobs without checkout, submodules or install scripts. For a new version on a pinned tag, install from the same repository path with a new `--ref`. For a branch, run `plugin update acme-erp`.
+Use a previously verified SSH host key and an SSH agent or an HTTPS credential helper. Never embed access tokens in a URL. The installer reads Git blobs without checkout, submodules or install scripts. For a new version on a pinned tag, install from the same repository path with a new `--ref`. For a branch, run `plugin update acme-erp`. Bump the version whenever the package changes. If access expands, check the package and use `--approve-scope <SHA256>` only for the reviewed digest. The expanded permissions apply to new conversations.
 
 ### Offline deployment
 
@@ -69,20 +69,21 @@ budeul-browser plugin check ./acme-erp.json
 budeul-browser plugin install ./acme-erp.json
 ```
 
-The local copy and the Git source are separate installation sources. For an operator-managed signed registry, follow the [mirror instructions](https://github.com/budeul-ai/budeul-browser/blob/987aa4382b9a5bc63d1a2e7c820d200501c8bc0e/plugins/README.md).
+The local copy and the Git source are separate installation sources. For an operator-managed signed registry, follow the [mirror instructions](https://github.com/budeul-ai/budeul-browser/blob/v0.2.0/plugins/README.md).
 
-## 3. Grant and call
+## 3. Use the plugin in a new conversation
 
-Use an existing company profile with a user-managed login. For a new profile, run `budeul-browser-desktop create company` once and complete the sign-in yourself. An `authenticated` plugin does not sign in on your behalf.
+Start a new conversation to pick up newly installed tools. A workspace keeps its own tabs and result IDs. All workspaces in one profile share cookies and site storage. For manual testing, start the desktop app and use a company profile with a user-managed login. For a new profile, run `budeul-browser-desktop create company` once and complete the sign-in yourself. An `authenticated` plugin does not sign in on your behalf.
 
 ```sh
 ws=$(budeul-browser --profile company workspace ensure --thread-id orders-demo)
-budeul-browser --profile company workspace open "$ws" --plugins acme-erp
+budeul-browser --profile company workspace open "$ws"
+budeul-browser --profile company --workspace "$ws" plugin tools acme_erp_search_orders
 budeul-browser --profile company --workspace "$ws" --json plugin run acme_erp_search_orders \
   --args '{"query":"김예시"}'
 budeul-browser --profile company --workspace "$ws" mcp
 ```
 
-Both MCP transports publish the declared arguments as `inputSchema` and the projected result fields as `outputSchema`. Use `--tools acme_erp_search_orders` instead of `--plugins acme-erp` to grant one tool. Regular workspaces keep the five basic browser tools. The selected package does not restrict those tools. Use a dedicated profile and appropriate network controls.
+Both MCP transports publish the declared arguments as `inputSchema` and the projected result fields as `outputSchema`. To limit a new named workspace, pass `--tools acme_erp_search_orders` for one tool, `--plugins acme-erp` for one package or `--tools none` to omit plugins. Regular workspaces keep the five basic browser tools. Use separate profiles for different accounts and apply appropriate network controls.
 
 Private IP destinations are denied by default. For an internal HTTPS service, the administrator also sets `BUDEUL_BROWSER_INTRANET_ORIGINS` to a comma-separated list of exact origins before starting the profile daemon. Only the intersection with the granted authenticated packages is added to that workspace's document policy. This applies to ordinary browser actions in that workspace until it is closed. It never overrides the surrounding firewall, DNS or TLS trust configuration. Origin checks govern browser actions and inspected documents, not every network request a page may initiate.
