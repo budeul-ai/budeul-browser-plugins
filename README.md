@@ -12,7 +12,7 @@ The ERP starter is an example for your own repository. Its hostname is a placeho
 
 ## Install
 
-Use matching builds of the app, daemon and CLI with Git plugin support. Verify that `budeul-browser plugin install --help` shows `--package` and `--ref`. Git must be available to the installing user.
+Use matching builds of the app, daemon and CLI with Git plugin support. The [verified browser source](https://github.com/budeul-ai/budeul-browser/tree/3f94ac940f01323aa345fe0fa2691621764c3a32) includes this installer. The older v0.1.2 release predates it. Verify that `budeul-browser plugin install --help` shows `--package` and `--ref`. Git must be available to the installing user.
 
 ```sh
 budeul-browser plugin install navermap
@@ -27,11 +27,11 @@ With the default source, the first command selects the `navermap` directory of t
 budeul-browser plugin install https://github.com/budeul-ai/budeul-browser-plugins.git --package navermap
 ```
 
-The installer records the full commit, version and SHA-256. Use `--ref` with a reviewed tag or commit to pin a revision. An operator-configured signed registry takes precedence over the default source for short names.
+The installer records the full commit, version and SHA-256. Check the `budeul-ai official` source label in `plugin list` when installing by name. Use `--ref` with a reviewed tag or commit to pin a revision. An operator-configured signed registry takes precedence over the default source for short names.
 
 ## Run a public search
 
-Start the desktop app. Use the CLI and desktop helper supplied with that same build. Create a fresh visitor profile once per conversation.
+Start the desktop app. Use the CLI and desktop helper supplied with that same build. Create a fresh visitor profile once per conversation. On macOS, the binaries are under `/Applications/Budeul Browser.app/Contents/MacOS`. On Ubuntu, find them in `/usr/lib/budeul-browser`.
 
 ```sh
 budeul-browser-desktop create visitor --public-search

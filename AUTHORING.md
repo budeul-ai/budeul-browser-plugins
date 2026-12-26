@@ -59,6 +59,18 @@ budeul-browser plugin inspect acme-erp
 
 Use a previously verified SSH host key and an SSH agent or an HTTPS credential helper. Never embed access tokens in a URL. The installer reads Git blobs without checkout, submodules or install scripts. For a new version on a pinned tag, install from the same repository path with a new `--ref`. For a branch, run `plugin update acme-erp`.
 
+### Offline deployment
+
+To carry a reviewed multi-file package to an offline system, use the browser's packer. It validates and bundles the action files into a single JSON file. An existing output file is never overwritten. Distribute the SHA-256 separately through a trusted channel. On the destination, compare the digest from `plugin check` before installation.
+
+```sh
+budeul-browser plugin pack ./internal/erp --out ./acme-erp.json
+budeul-browser plugin check ./acme-erp.json
+budeul-browser plugin install ./acme-erp.json
+```
+
+The local copy and the Git source are separate installation sources. For an operator-managed signed registry, follow the [mirror instructions](https://github.com/budeul-ai/budeul-browser/blob/3f94ac940f01323aa345fe0fa2691621764c3a32/plugins/README.md).
+
 ## 3. Grant and call
 
 Use an existing company profile with a user-managed login. For a new profile, run `budeul-browser-desktop create company` once and complete the sign-in yourself. An `authenticated` plugin does not sign in on your behalf.
@@ -71,6 +83,6 @@ budeul-browser --profile company --workspace "$ws" --json plugin run acme_erp_se
 budeul-browser --profile company --workspace "$ws" mcp
 ```
 
-Use `--tools acme_erp_search_orders` instead of `--plugins acme-erp` to grant one tool. Regular workspaces keep the five basic browser tools. The selected package does not restrict those tools. Use a dedicated profile and appropriate network controls.
+Both MCP transports publish the declared arguments as `inputSchema` and the projected result fields as `outputSchema`. Use `--tools acme_erp_search_orders` instead of `--plugins acme-erp` to grant one tool. Regular workspaces keep the five basic browser tools. The selected package does not restrict those tools. Use a dedicated profile and appropriate network controls.
 
 Private IP destinations are denied by default. For an internal HTTPS service, the administrator also sets `BUDEUL_BROWSER_INTRANET_ORIGINS` to a comma-separated list of exact origins before starting the profile daemon. Only the intersection with the granted authenticated packages is added to that workspace's document policy. This applies to ordinary browser actions in that workspace until it is closed. It never overrides the surrounding firewall, DNS or TLS trust configuration. Origin checks govern browser actions and inspected documents, not every network request a page may initiate.
