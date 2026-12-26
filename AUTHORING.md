@@ -69,7 +69,7 @@ budeul-browser plugin check ./acme-erp.json
 budeul-browser plugin install ./acme-erp.json
 ```
 
-The local copy and the Git source are separate installation sources. For an operator-managed signed registry, follow the [mirror instructions](https://github.com/budeul-ai/budeul-browser/blob/3f94ac940f01323aa345fe0fa2691621764c3a32/plugins/README.md).
+The local copy and the Git source are separate installation sources. For an operator-managed signed registry, follow the [mirror instructions](https://github.com/budeul-ai/budeul-browser/blob/987aa4382b9a5bc63d1a2e7c820d200501c8bc0e/plugins/README.md).
 
 ## 3. Grant and call
 

@@ -12,7 +12,7 @@ The ERP starter is an example for your own repository. Its hostname is a placeho
 
 ## Install
 
-Use matching builds of the app, daemon and CLI with Git plugin support. The [verified browser source](https://github.com/budeul-ai/budeul-browser/tree/3f94ac940f01323aa345fe0fa2691621764c3a32) includes this installer. The older v0.1.2 release predates it. Verify that `budeul-browser plugin install --help` shows `--package` and `--ref`. Git must be available to the installing user.
+Use matching builds of the app, daemon and CLI with Git plugin support. The [verified browser source](https://github.com/budeul-ai/budeul-browser/tree/987aa4382b9a5bc63d1a2e7c820d200501c8bc0e) includes this installer. The older v0.1.2 release predates it. Verify that `budeul-browser plugin install --help` shows `--package` and `--ref`. Git must be available to the installing user.
 
 ```sh
 budeul-browser plugin install navermap
