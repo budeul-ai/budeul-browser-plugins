@@ -57,6 +57,7 @@
   ],
   "visit": {
     "viewport_key": "c",
+    "panel_key": "placePath",
     "menu_tab": "메뉴",
     "menu_paths": [
       "/restaurant/{id}/menu",
