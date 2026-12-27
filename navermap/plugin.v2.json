@@ -1,0 +1,89 @@
+{
+  "id": "navermap",
+  "version": "1.1.0",
+  "engine_api": 2,
+  "start": "https://map.naver.com/p",
+  "landing_paths": [
+    "/",
+    "/p/"
+  ],
+  "search": {
+    "binding": "frame_query_new_document",
+    "input_role": "combobox",
+    "input_names": [
+      "네이버지도 검색",
+      "장소, 버스, 지하철, 주소 검색"
+    ],
+    "origin": "https://pcmap.place.naver.com",
+    "paths": [
+      "/restaurant/list",
+      "/place/list"
+    ],
+    "frame_title": "Naver Place Search",
+    "query_key": "query",
+    "ad_labels": [
+      "광고",
+      "스폰서"
+    ],
+    "empty_labels": [],
+    "top_path": "/p/search/{query}"
+  },
+  "detail": {
+    "binding": "place_path_frame_match",
+    "origins": [
+      "https://pcmap.place.naver.com"
+    ],
+    "paths": [
+      "/place/{id}/home",
+      "/restaurant/{id}/home"
+    ],
+    "frame_title": "Naver Place Entry",
+    "fields": {
+      "address": [
+        "주소"
+      ],
+      "hours": [
+        "영업시간"
+      ],
+      "group_seating": [
+        "단체 이용 가능",
+        "단체석"
+      ]
+    },
+    "top_path": "/p/search/{query}/place/{id}"
+  },
+  "login_origins": [
+    "https://nid.naver.com"
+  ],
+  "visit": {
+    "viewport_key": "c",
+    "menu_tab": "메뉴",
+    "menu_paths": [
+      "/restaurant/{id}/menu",
+      "/restaurant/{id}/menu/list",
+      "/place/{id}/menu",
+      "/place/{id}/menu/list"
+    ],
+    "menu_badges": [
+      "대표",
+      "인기"
+    ],
+    "menu_headings": [
+      "추천 메뉴",
+      "전체 메뉴",
+      "메뉴"
+    ],
+    "directions_path": "/p/directions",
+    "directions_button": "길찾기",
+    "modes": "이동수단 선택",
+    "walking_tab": "도보",
+    "start_field": "출발지 입력",
+    "end_field": "도착지 입력",
+    "place_option": "장소",
+    "station_category": "지하철,전철",
+    "station_suffix": "역",
+    "recommended": "추천",
+    "route_detail": "상세보기",
+    "close_detail": "상세정보닫기"
+  }
+}
