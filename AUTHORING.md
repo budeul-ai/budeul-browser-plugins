@@ -87,3 +87,10 @@ budeul-browser --profile company --workspace "$ws" mcp
 Both MCP transports publish the declared arguments as `inputSchema` and the projected result fields as `outputSchema`. To limit a new named workspace, pass `--tools acme_erp_search_orders` for one tool, `--plugins acme-erp` for one package or `--tools none` to omit plugins. Regular workspaces keep the five basic browser tools. Use separate profiles for different accounts and apply appropriate network controls.
 
 Private IP destinations are denied by default. For an internal HTTPS service, the administrator also sets `BUDEUL_BROWSER_INTRANET_ORIGINS` to a comma-separated list of exact origins before starting the profile daemon. Only the intersection with the granted authenticated packages is added to that workspace's document policy. This applies to ordinary browser actions in that workspace until it is closed. It never overrides the surrounding firewall, DNS or TLS trust configuration. Origin checks govern browser actions and inspected documents, not every network request a page may initiate.
+
+## API 3 search bindings
+
+Publish a single `plugin.json` at the package root. Set `engine_api` to `3` for the following features. Increment the package version whenever you change the file. Git and directory installs both read that manifest.
+
+- Set `search.scroll_limit` to 1–3 for a bounded scroll inside the ancestor shared by result rows. The same rule works with place and product bindings. The optional category filter is specific to places. Omit this permission to keep the existing list behavior.
+- A place package with visit rules may add `visit.order_menu`. See [the sample](navermap/plugin.json). Declare the exact provider origin, one path with numeric `{store}` and `{id}`, allowed query keys, channel and price labels. Only the menu tab from a verified home can open it. Links under that menu are evidence only. Changes to the provider require a scope review.
