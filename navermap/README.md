@@ -11,11 +11,19 @@ budeul-browser plugin install navermap
 budeul-browser plugin describe navermap
 ```
 
-For an existing installation, run `budeul-browser plugin update navermap`. Browser 0.2.3 can ask an owner to review both a fresh installation and an update because the visit rules changed. Compare the full SHA-256, source and permissions with the reviewed file before repeating the same command with `--approve-scope <SHA256>`. Open a new workspace after a grant changes. Check the active schema with `budeul-browser plugin tools navermap_detail`.
+For an existing installation, run `budeul-browser plugin update navermap`. The official Git package uses the following review rules.
+
+| Operation | Browser 0.2.3 | Browser 0.2.4 |
+| --- | --- | --- |
+| Install 1.1.1 for the first time | Review the 1.1.1 digest | Built-in digest |
+| Upgrade 1.1.0 to 1.1.1 | Review the 1.1.1 digest | Review the 1.1.1 digest |
+| Keep the same 1.1.1 package after a browser upgrade | No new review | No new review |
+
+When prompted, compare the full SHA-256, source and permissions with the reviewed file before repeating the same command with `--approve-scope <SHA256>`. Open a new workspace after a grant changes. Check the active schema with `budeul-browser plugin tools navermap_detail`.
 
 The SHA-256 for Map 1.1.1 is `7c3249285ef2d45029d73c1990362c41359f146bcf9fe051370821fb0a798ff8`.
 
-If you roll back from 1.1.1 to 1.1.0, browser 0.2.3 requests another review. Verify the previous package and use its own digest with `budeul-browser plugin rollback navermap --approve-scope <SHA256>`. The previous release has a different set of heading labels.
+If you roll back from 1.1.1 to 1.1.0, both browser versions request another review. Verify the previous package and use its own digest with `budeul-browser plugin rollback navermap --approve-scope <SHA256>`. The previous release has a different set of heading labels.
 
 If you previously selected a local `plugin.v2.json` file, install the updated `navermap` directory to switch to `plugin.json`. A new Git installation already uses the canonical file.
 
@@ -23,7 +31,7 @@ For browser 0.2.2 and earlier, keep your existing installation or pin [the last 
 
 ## CLI
 
-On macOS, select the public search workspace in the desktop app before starting a comparison. When a workspace is not displayed, the map's result list can cover the place panel. If a tool reports `not_interactable`, stop the attempt. Never force a click through an overlapping panel.
+On macOS with browser 0.2.4, leave the current workspace selected. The plugin can read another workspace's map and wait for the place panel to move clear of the results. With 0.2.3, select the workspace running the comparison first. On either version, stop the attempt if the tool reports `not_interactable`. Never force a click through an overlapping panel.
 
 ```sh
 budeul-browser --json navermap search '정자역 라멘' --limit 10
