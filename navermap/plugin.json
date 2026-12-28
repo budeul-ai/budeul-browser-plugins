@@ -1,7 +1,7 @@
 {
   "id": "navermap",
-  "version": "1.1.1",
-  "engine_api": 2,
+  "version": "1.2.0",
+  "engine_api": 3,
   "start": "https://map.naver.com/p",
   "landing_paths": [
     "/",
@@ -26,7 +26,8 @@
       "스폰서"
     ],
     "empty_labels": [],
-    "top_path": "/p/search/{query}"
+    "top_path": "/p/search/{query}",
+    "scroll_limit": 1
   },
   "detail": {
     "binding": "place_path_frame_match",
@@ -67,7 +68,8 @@
     ],
     "menu_badges": [
       "대표",
-      "인기"
+      "인기",
+      "신규"
     ],
     "menu_headings": [
       "추천 메뉴",
@@ -88,6 +90,28 @@
     "station_suffix": "역",
     "recommended": "추천",
     "route_detail": "상세보기",
-    "close_detail": "상세정보닫기"
+    "close_detail": "상세정보닫기",
+    "order_menu": {
+      "origin": "https://m.booking.naver.com",
+      "menu_path": "/order/bizes/{store}/items/{id}",
+      "query_keys": [
+        "theme",
+        "service-target",
+        "refererCode",
+        "lang",
+        "area"
+      ],
+      "pickup": "포장",
+      "dine_in": "매장",
+      "channel_selector": "주문 유형 선택",
+      "pickup_notice": "포장 우리 매장은 포장 주문이 가능합니다.",
+      "badges": [
+        "대표",
+        "인기",
+        "신규"
+      ],
+      "thumbnail": "섬네일",
+      "order_count": "주문"
+    }
   }
 }

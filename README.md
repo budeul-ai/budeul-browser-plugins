@@ -11,7 +11,7 @@ The [ERP starter](examples/erp) demonstrates a private plugin. Replace its examp
 
 ## Install
 
-Use [budeul Browser v0.2.3 or later](https://github.com/budeul-ai/budeul-browser/releases/tag/v0.2.3) with matching CLI, app and daemon versions for the current Map package. The installing account needs Git and read access to the repository. Owners upgrading from an older version should read the [Map installation and approval notes](navermap/README.md) first.
+Install [budeul Browser 0.2.7 or later](https://github.com/budeul-ai/budeul-browser/releases/tag/v0.2.7) before installing Map 1.2.0. Use matching CLI, browser and daemon versions. The installing account needs Git and read access to the repository. Owners upgrading from an older version should read the [Map installation and approval notes](navermap/README.md) first.
 
 ```sh
 budeul-browser plugin install navermap
@@ -49,7 +49,7 @@ Use the returned list when it answers the question. For details, supply an `item
 
 ### Compare places on Naver Map
 
-Map 1.1.1 uses one manifest for Git, directory and file installs. It recognizes menu counts in combined or separate text segments. Use `budeul-browser plugin tools navermap_detail` in a workspace to check for `item_ids`, `menu` and `walk_from`. [Compare up to four places, read prices and check walking routes](navermap/README.md).
+Map 1.2.0 adds result-list expansion and public order prices for API 3 browsers. All sources use [navermap/plugin.json](navermap/plugin.json). Use `budeul-browser plugin tools navermap_detail` in a workspace to check for `item_ids`, `menu` and `walk_from`. [Compare up to four places, read prices and check walking routes](navermap/README.md).
 
 ## Maintain packages
 
