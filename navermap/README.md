@@ -1,15 +1,29 @@
 # Compare places on Naver Map
 
-Use browser 0.2.3 or a newer build with place comparisons and [Map 1.1.0](plugin.v2.json). The browser selects the manifest at installation. Older browsers through 0.2.2 continue to read [Map 1.0.4](plugin.json). The plugin exposes the same two tools. A workspace with only search access cannot read details.
+Use [budeul Browser 0.2.3 or later](https://github.com/budeul-ai/budeul-browser/releases/tag/v0.2.3) with [Map 1.1.1](plugin.json). All current installation methods select the same API 2 rules. A workspace with only search access cannot read details.
+
+## Install or update
+
+The package uses public pages on `map.naver.com` and `pcmap.place.naver.com`. Its two tools can navigate, read, fill, press and click within the declared workflow. Menu headings can contain a separate count, such as `추천 메뉴 · 3`. The change from 1.1.0 only adds heading variants. It keeps the existing origins, menu paths, walking directions path and tool names.
 
 ```sh
 budeul-browser plugin install navermap
 budeul-browser plugin describe navermap
 ```
 
-For an existing installation, run `budeul-browser plugin update navermap`. If it requests a scope review, inspect the package digest, menu paths and directions path. An owner can approve that specific digest with `--approve-scope`. Open a new workspace after a grant changes. Check the actual input schema with `budeul-browser plugin tools navermap_detail`.
+For an existing installation, run `budeul-browser plugin update navermap`. Browser 0.2.3 can ask an owner to review both a fresh installation and an update because the visit rules changed. Compare the full SHA-256, source and permissions with the reviewed file before repeating the same command with `--approve-scope <SHA256>`. Open a new workspace after a grant changes. Check the active schema with `budeul-browser plugin tools navermap_detail`.
+
+The SHA-256 for Map 1.1.1 is `7c3249285ef2d45029d73c1990362c41359f146bcf9fe051370821fb0a798ff8`.
+
+If you roll back from 1.1.1 to 1.1.0, browser 0.2.3 requests another review. Verify the previous package and use its own digest with `budeul-browser plugin rollback navermap --approve-scope <SHA256>`. The previous release has a different set of heading labels.
+
+If you previously selected a local `plugin.v2.json` file, install the updated `navermap` directory to switch to `plugin.json`. A new Git installation already uses the canonical file.
+
+For browser 0.2.2 and earlier, keep your existing installation or pin [the last compatible revision](https://github.com/budeul-ai/budeul-browser-plugins/tree/1f3dd5efa4c7058c6c1ff48f97053540cdd2ed36/navermap) explicitly with `budeul-browser plugin install navermap --ref 1f3dd5efa4c7058c6c1ff48f97053540cdd2ed36`. These clients can only read Map 1.0.4. Upgrade the browser before installing the current rules. For a pinned install, run `budeul-browser plugin install navermap --ref HEAD` to follow future releases again.
 
 ## CLI
+
+On macOS, select the public search workspace in the desktop app before starting a comparison. When a workspace is not displayed, the map's result list can cover the place panel. If a tool reports `not_interactable`, stop the attempt. Never force a click through an overlapping panel.
 
 ```sh
 budeul-browser --json navermap search '정자역 라멘' --limit 10
@@ -36,4 +50,4 @@ Call `navermap_search` with a query and an optional limit from 1 to 10. Use the 
 - `walk_from` accepts a place name. Select a specific line or exit for a station if possible. The result reports the actual start, destination, metres, minutes and route steps. Check `truncated` before relying on a complete itinerary. Map directions may change.
 - If a requested field is unconfirmed it stays null. Check `menu_reason` and `walk_reason`. Stop on a restriction, sign-in request or mismatched place. Treat hours as displayed information and verify that the restaurant is still taking orders.
 
-For a signed mirror, distribute both manifest files as separate versions with their original engine API numbers. Test the current and compatibility files with `python3 check.py --require-visits /path/to/budeul-browser` from the repository root.
+For a signed mirror, distribute `navermap/plugin.json` as engine API 2. Operators supporting older clients can also retain the previous API 1 release in their index. Run `python3 check.py --require-visits /path/to/budeul-browser` from the repository root.
