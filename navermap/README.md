@@ -15,6 +15,8 @@ For an existing installation, run `budeul-browser plugin update navermap`. Brows
 
 The SHA-256 for Map 1.1.1 is `7c3249285ef2d45029d73c1990362c41359f146bcf9fe051370821fb0a798ff8`.
 
+If you roll back from 1.1.1 to 1.1.0, browser 0.2.3 requests another review. Verify the previous package and use its own digest with `budeul-browser plugin rollback navermap --approve-scope <SHA256>`. The previous release has a different set of heading labels.
+
 If you previously selected a local `plugin.v2.json` file, install the updated `navermap` directory to switch to `plugin.json`. A new Git installation already uses the canonical file.
 
 For browser 0.2.2 and earlier, keep your existing installation or pin [the last compatible revision](https://github.com/budeul-ai/budeul-browser-plugins/tree/1f3dd5efa4c7058c6c1ff48f97053540cdd2ed36/navermap) explicitly with `budeul-browser plugin install navermap --ref 1f3dd5efa4c7058c6c1ff48f97053540cdd2ed36`. These clients can only read Map 1.0.4. Upgrade the browser before installing the current rules. For a pinned install, run `budeul-browser plugin install navermap --ref HEAD` to follow future releases again.

@@ -6,7 +6,7 @@ import subprocess
 
 
 def check_map(binary, file, checked, require_visits):
-    if file.with_name("plugin.v2.json").exists():
+    if file.with_name("plugin.v2.json").exists() or file.with_name("plugin.v2.json").is_symlink():
         raise SystemExit("Map uses one canonical plugin.json")
     direct = json.loads(subprocess.check_output([binary, "--json", "plugin", "check", file]))
     if checked != direct or checked["engine_api"] != 2 or checked["version"] != "1.1.1":
